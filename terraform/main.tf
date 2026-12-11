@@ -1,6 +1,12 @@
 resource "azurerm_resource_group" "rg" {
   name     = "rg-flask-dev"
   location = "Central India"
+
+  tags = {
+    environment = "dev"
+    project     = "flask-terraform"
+    managed_by  = "terraform"
+  }
 }
 
 resource "azurerm_service_plan" "plan" {

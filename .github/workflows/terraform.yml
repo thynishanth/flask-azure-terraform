@@ -10,10 +10,20 @@ on:
       - '.github/workflows/terraform.yml'
 
   workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Apply infrastructure changes?'
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
   id-token: write
+
+concurrency:
+  group: terraform-flask-dev
+  cancel-in-progress: false
 
 env:
   ARM_CLIENT_ID: ${{ secrets.ARM_CLIENT_ID }}
@@ -24,7 +34,7 @@ env:
   TF_IN_AUTOMATION: "true"
 
 jobs:
-  terraform-plan:
+  terraform:
     runs-on: ubuntu-latest
 
     defaults:
@@ -51,4 +61,8 @@ jobs:
         run: terraform validate
 
       - name: Terraform Plan
-        run: terraform plan -input=false -no-color -lock-timeout=60s
+        run: terraform plan -input=false -no-color -lock-timeout=60s -out=tfplan
+
+      - name: Terraform Apply
+        if: github.event_name == 'workflow_dispatch' && inputs.apply == true && github.ref == 'refs/heads/main'
+        run: terraform apply -input=false -no-color -lock-timeout=60s tfplan
