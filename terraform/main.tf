@@ -1,21 +1,17 @@
 resource "azurerm_resource_group" "rg" {
-  name     = "rg-flask-dev"
-  location = "Central India"
+  name     = local.resource_group_name
+  location = var.location
 
-  tags = {
-    environment = "dev"
-    project     = "flask-terraform"
-    managed_by  = "terraform"
-  }
+  tags = local.common_tags
 }
 
 resource "azurerm_service_plan" "plan" {
-  name                = "asp-flask-dev"
+  name                = local.service_plan_name
   resource_group_name = azurerm_resource_group.rg.name
   location            = azurerm_resource_group.rg.location
 
   os_type  = "Linux"
-  sku_name = "F1"
+  sku_name = var.sku_name
 }
 
 
