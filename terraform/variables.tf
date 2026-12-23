@@ -7,7 +7,7 @@ variable "sku_name" {
 variable "environment" {
   description = "The environment for the resource group."
   type        = string
-  default     = "F1"
+  default     = "dev"
 }
 
 variable "location" {
